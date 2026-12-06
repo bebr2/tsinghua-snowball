@@ -303,19 +303,19 @@ body.in-title .letterbox{height:38px}
 }
 #scopeOverlay{
   position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .14s ease;
-  background:radial-gradient(circle at 50% 50%,transparent 31%,rgba(4,8,16,.95) 62%);
+  background:radial-gradient(circle at 50% 50%,transparent 34%,rgba(16,32,56,.46) 56%,rgba(8,16,32,.84) 100%);
 }
 #scopeOverlay.on{opacity:1}
-#scopeOverlay::before,#scopeOverlay::after{content:"";position:absolute;background:rgba(220,238,255,.55)}
-#scopeOverlay::before{left:50%;top:14%;bottom:14%;width:1px;transform:translateX(-.5px)}
-#scopeOverlay::after{top:50%;left:18%;right:18%;height:1px;transform:translateY(-.5px)}
+#scopeOverlay::before,#scopeOverlay::after{content:"";position:absolute;background:rgba(186,230,253,.32)}
+#scopeOverlay::before{left:50%;top:28%;bottom:28%;width:1px;transform:translateX(-.5px)}
+#scopeOverlay::after{top:50%;left:32%;right:32%;height:1px;transform:translateY(-.5px)}
 #scopeOverlay .scope-dot{
-  position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;
-  background:#ef4444;box-shadow:0 0 8px rgba(239,68,68,.95);
+  position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;
+  background:#7dd3fc;box-shadow:0 0 10px rgba(125,211,252,.95);border:1px solid #fff;
 }
 #scopeOverlay .scope-ring{
   position:absolute;left:50%;top:50%;width:64vh;height:64vh;margin:-32vh 0 0 -32vh;border-radius:50%;
-  border:2px solid rgba(10,16,28,.95);box-shadow:inset 0 0 28px rgba(0,0,0,.65);
+  border:2px solid rgba(186,230,253,.55);box-shadow:inset 0 0 32px rgba(125,211,252,.26),0 0 18px rgba(56,189,248,.18);
 }
 #scopeOverlay .scope-hint{
   position:absolute;left:50%;bottom:54px;transform:translateX(-50%);
@@ -630,7 +630,7 @@ body.is-touch #toast{bottom:170px}
   <div id="scopeOverlay">
     <div class="scope-ring"></div>
     <div class="scope-dot"></div>
-    <div class="scope-hint"><b>右键</b> 退出开镜 · <b>左键</b> 发射 · <b>Shift</b> 疾跑退镜</div>
+    <div class="scope-hint"><b>右键</b> 退出远眺 · <b>左键</b> 弹出雪球 · <b>Shift</b> 疾跑退出</div>
   </div>
 
   <div id="compassWrap">
@@ -694,13 +694,13 @@ body.is-touch #toast{bottom:170px}
 
   <div id="weaponBox">
     <div class="wp-top">
-      <span class="wp-name" id="wpName">紫荆脉冲雪球枪</span>
+      <span class="wp-name" id="wpName">紫荆雪球发射筒</span>
       <span class="wp-ammo" id="wpAmmo">24<small> / ∞</small></span>
     </div>
     <div class="wp-slots" id="wpSlots">
-      <span class="wp-pip active" data-w="0">1 脉冲</span>
-      <span class="wp-pip" data-w="1">2 冰霜</span>
-      <span class="wp-pip" data-w="2">3 狙雪</span>
+      <span class="wp-pip active" data-w="0">1 雪球筒</span>
+      <span class="wp-pip" data-w="1">2 吹雪机</span>
+      <span class="wp-pip" data-w="2">3 木弹弓</span>
       <span class="wp-pip" data-w="3">4 手抛</span>
       <span class="wp-pip mega ready" id="megaPip">G 大雪球</span>
     </div>
@@ -709,17 +709,17 @@ body.is-touch #toast{bottom:170px}
   <div id="touchControls">
     <div id="joyZone"><div id="joyKnob"></div></div>
     <div id="touchActions">
-      <button class="t-btn" id="tAdsBtn">开镜</button>
-      <button class="t-btn" id="tSwapBtn">换枪</button>
-      <button class="t-btn" id="tReloadBtn">换弹</button>
+      <button class="t-btn" id="tAdsBtn">瞄准</button>
+      <button class="t-btn" id="tSwapBtn">换道具</button>
+      <button class="t-btn" id="tReloadBtn">装雪</button>
       <button class="t-btn" id="tJumpBtn">跳</button>
-      <button class="t-btn fire" id="tFireBtn">发射</button>
+      <button class="t-btn fire" id="tFireBtn">抛雪</button>
       <button class="t-btn mega" id="tMegaBtn">大球</button>
     </div>
   </div>
 
   <div id="toast"></div>
-  <div id="hintStrip"><b>WASD</b> 移动 · <b>Shift</b> 疾跑 · <b>左键</b> 发射 · <b>右键</b> 切换开镜 · <b>G</b> 大雪球 · <b>M</b> 传送 · <b>V</b> 天色 · <b>P</b> 随时截图 · <b>O</b> 随时录屏/保存 · <b>J</b> 相册 · <b>ESC</b> 菜单</div>
+  <div id="hintStrip"><b>WASD</b> 移动 · <b>Shift</b> 疾跑 · <b>左键</b> 抛雪球 · <b>右键</b> 精准瞄准 · <b>G</b> 大雪球 · <b>M</b> 传送 · <b>V</b> 天色 · <b>P</b> 随时截图 · <b>O</b> 随时录屏/保存 · <b>J</b> 相册 · <b>ESC</b> 菜单</div>
 </div>
 
 <!-- Full Interactive Campus Map -->
@@ -746,7 +746,7 @@ body.is-touch #toast{bottom:170px}
     <div>
       <div class="section-lbl">难度（随时切换）</div>
       <div class="pill-row" id="pauseDiffPills">
-        <button class="pill" data-diff="hard">困难 · 后备弹有限</button>
+        <button class="pill" data-diff="hard">困难 · 后备雪球有限</button>
         <button class="pill active" data-diff="normal">正常</button>
         <button class="pill" data-diff="god">无敌 · 不扣血</button>
       </div>
@@ -784,7 +784,7 @@ body.is-touch #toast{bottom:170px}
       </div>
     </div>
     <div>
-      <div class="section-lbl">截图与录屏（打掉奶蛙自动录笑声片段 · 爆头/通关自动截图）</div>
+      <div class="section-lbl">截图与录屏（打掉奶蛙自动录笑声片段 · 神准命中/通关自动截图）</div>
       <div class="pill-row" id="pauseAutoCapPills">
         <button class="pill active" data-cap="on">自动开启</button>
         <button class="pill" data-cap="off">自动关闭</button>
@@ -6039,372 +6039,238 @@ function buildDynamicMeshes(gl){
     cb.bevelBox('marble', 0.26, 0.26, 0, 0.14, 0.24, 0.07, 0.02, [0.95,0.92,0.98]);
   });
 
-  // 5. Four CS2 / AAA-Grade Sculpted First-Person Snowball Launchers
-  //    True machined side-profiles (sideExtrude), open-bore hollow suppressors/scope bells (taperTubeZ),
-  //    two-tone Cerakote + parkerized gunmetal + brushed stainless + stippled polymer,
-  //    open-window glowing reflex optics, and articulated tactical winter gloved hands!
+  // 5. Four Playful, Non-Aggressive First-Person Winter Snowball Gadgets
+  //    [0] 紫荆雪球发射筒 (wide flared trumpet snow-cannon + gumball snow hopper)
+  //    [1] 冰霜小风车吹雪机 (compact glacier-cyan handheld snow blower + pinwheel fan)
+  //    [2] 童年松木大弹弓   (hand-carved wooden Y-fork slingshot + purple rubber bands + snowball)
+  //    [3] 手搓连抛雪球     (cozy 5-finger winter ski glove + freshly packed snowball)
   uvMulCur = 6.5;
-  const addTacticalHands = (cb, cfg)=>{
-    const GLV = [0.96, 0.98, 1.00];        // Dark ripstop tactical winter glove
-    const KNU = [0.85, 0.88, 0.92];        // Matte carbon-polymer knuckle armor
-    const LTH = [0.36, 0.28, 0.21];        // Warm suede palm reinforcement
-    const SLV = [0.22, 0.26, 0.34];        // Quilted dark navy winter parka sleeve
-    const CUF = [0.42, 0.14, 0.54];        // Subtle Tsinghua-plum stitched cuff trim
+  const addWinterHands = (cb, cfg)=>{
+    const GLV = [0.92, 0.94, 0.98];        // Cozy winter fleece ski glove
+    const LTH = [0.46, 0.36, 0.28];        // Soft warm suede palm pad
+    const SLV = [0.24, 0.30, 0.44];        // Quilted winter down-parka sleeve
+    const CUF = [0.50, 0.22, 0.68];        // Knitted Tsinghua-purple sweater cuff
 
-    // Left support hand (modern C-clamp grip wrapping forend!)
+    // Left support hand cupping the rounded toy underside
     const [fx, fy, fz] = cfg.fore;
-    const fgW = cfg.foreW || 0.028;
-    // Forearm parka sleeve & plum-trimmed cuff approaching from lower-left
-    cb.limb('parka',       fx-0.024, fy-0.036, fz+0.055,  fx-0.165, fy-0.195, fz+0.34, 0.034, 0.052, 12, SLV, 1.4);
-    cb.limb('cerakote',    fx-0.018, fy-0.028, fz+0.042,  fx-0.032, fy-0.046, fz+0.070, 0.035, 0.036, 12, CUF, 2.0);
-    // Sculpted palm cupping bottom-left of forend
-    cb.ellipsoid('gloveFabric', fx-0.012, fy-0.014, fz+0.010, 0.030, 0.021, 0.044, 8, 12, GLV);
-    cb.ellipsoid('cerakote',    fx-0.002, fy-0.006, fz+0.006, 0.024, 0.013, 0.036, 6, 10, LTH);
-    // Carbon knuckle protector pad on outer-left back of hand
-    cb.rotBox('polymer',        fx-0.030, fy-0.010, fz-0.004, 0.014, 0.026, 0.056, 0.12, 0, 0.25, KNU, 2.2);
-    // Thumb wrapping over left-top of handguard (signature CS2 C-clamp!)
-    const thY = cfg.thumbY !== undefined ? cfg.thumbY : (fy + 0.042);
-    cb.limb('gloveFabric', fx-0.026, fy+0.002, fz+0.022,  fx-fgW-0.006, thY, fz-0.008, 0.012, 0.0105, 8, GLV, 2.2);
-    cb.limb('gloveFabric', fx-fgW-0.006, thY, fz-0.008,   fx-fgW+0.010, thY+0.006, fz-0.038, 0.010, 0.0085, 8, GLV, 2.2);
-    // 4 curled fingers wrapping under & up the right side of the handguard
+    const fgW = cfg.foreW || 0.042;
+    cb.limb('parka',       fx-0.026, fy-0.036, fz+0.055,  fx-0.165, fy-0.195, fz+0.34, 0.035, 0.052, 12, SLV, 1.4);
+    cb.limb('terracotta',  fx-0.020, fy-0.028, fz+0.042,  fx-0.034, fy-0.046, fz+0.072, 0.037, 0.038, 12, CUF, 2.0);
+    cb.ellipsoid('gloveFabric', fx-0.010, fy-0.014, fz+0.010, 0.032, 0.022, 0.044, 8, 12, GLV);
+    cb.ellipsoid('cerakote',    fx-0.002, fy+0.004, fz+0.006, 0.026, 0.013, 0.036, 6, 10, LTH);
+    // Thumb resting softly on left curve
+    const thY = cfg.thumbY !== undefined ? cfg.thumbY : (fy + 0.034);
+    cb.limb('gloveFabric', fx-0.026, fy+0.002, fz+0.020,  fx-fgW-0.004, thY, fz-0.006, 0.013, 0.011, 8, GLV, 2.2);
+    cb.limb('gloveFabric', fx-fgW-0.004, thY, fz-0.006,   fx-fgW+0.008, thY+0.008, fz-0.034, 0.011, 0.009, 8, GLV, 2.2);
+    // 4 cozy fingers cradling the bottom curve
     for(let i=0;i<4;i++){
-      const zz = fz - 0.026 + i * 0.017;
-      cb.limb('gloveFabric', fx-0.008, fy-0.020, zz, fx+fgW+0.002, fy-0.010, zz-0.002, 0.0095, 0.0085, 7, GLV, 2.2);
-      cb.limb('gloveFabric', fx+fgW+0.002, fy-0.010, zz-0.002, fx+fgW-0.001, fy+0.016, zz-0.004, 0.0085, 0.0075, 7, GLV, 2.2);
+      const zz = fz - 0.024 + i * 0.016;
+      cb.limb('gloveFabric', fx-0.008, fy-0.018, zz, fx+fgW*0.78, fy-0.010, zz-0.002, 0.010, 0.009, 7, GLV, 2.2);
+      cb.limb('gloveFabric', fx+fgW*0.78, fy-0.010, zz-0.002, fx+fgW*0.86, fy+0.014, zz-0.004, 0.009, 0.008, 7, GLV, 2.2);
     }
 
-    // Right firing hand (gripping ergonomic pistol grip + trigger finger!)
+    // Right hand holding the ergonomic rounded toy handle
     const [gx, gy, gz] = cfg.grip;
-    cb.limb('parka',       gx+0.024, gy-0.028, gz+0.055,  gx+0.135, gy-0.165, gz+0.30, 0.034, 0.052, 12, SLV, 1.4);
-    cb.limb('cerakote',    gx+0.018, gy-0.022, gz+0.040,  gx+0.030, gy-0.036, gz+0.068, 0.035, 0.036, 12, CUF, 2.0);
-    cb.ellipsoid('gloveFabric', gx+0.014, gy+0.002, gz+0.014, 0.026, 0.034, 0.036, 8, 12, GLV);
-    cb.rotBox('polymer',        gx+0.032, gy+0.004, gz+0.008, 0.012, 0.044, 0.028, 0, 0.25, -0.15, KNU, 2.2);
-    // Thumb wrapped behind receiver tang on left side
-    cb.limb('gloveFabric', gx+0.004, gy+0.028, gz+0.022,  gx-0.024, gy+0.036, gz-0.010, 0.011, 0.009, 8, GLV, 2.2);
-    // 3 fingers curled tightly around front of pistol grip
+    cb.limb('parka',       gx+0.024, gy-0.028, gz+0.055,  gx+0.135, gy-0.165, gz+0.30, 0.035, 0.052, 12, SLV, 1.4);
+    cb.limb('terracotta',  gx+0.018, gy-0.022, gz+0.040,  gx+0.030, gy-0.036, gz+0.070, 0.037, 0.038, 12, CUF, 2.0);
+    cb.ellipsoid('gloveFabric', gx+0.015, gy+0.002, gz+0.014, 0.027, 0.035, 0.036, 8, 12, GLV);
+    cb.limb('gloveFabric', gx+0.004, gy+0.028, gz+0.022,  gx-0.022, gy+0.034, gz-0.008, 0.011, 0.0095, 8, GLV, 2.2);
     for(let i=0;i<3;i++){
-      const yy = gy + 0.002 - i * 0.018, zz = gz - 0.010 + i * 0.005;
-      cb.limb('gloveFabric', gx+0.022, yy, zz+0.012, gx+0.002, yy-0.002, zz-0.020, 0.009, 0.008, 7, GLV, 2.2);
-      cb.limb('gloveFabric', gx+0.002, yy-0.002, zz-0.020, gx-0.020, yy-0.002, zz-0.008, 0.008, 0.007, 7, GLV, 2.2);
+      const yy = gy + 0.002 - i * 0.018, zz = gz - 0.010 + i * 0.004;
+      cb.limb('gloveFabric', gx+0.022, yy, zz+0.012, gx+0.002, yy-0.002, zz-0.020, 0.0095, 0.0085, 7, GLV, 2.2);
+      cb.limb('gloveFabric', gx+0.002, yy-0.002, zz-0.020, gx-0.019, yy-0.002, zz-0.008, 0.0085, 0.0075, 7, GLV, 2.2);
     }
-    // Index finger extended forward into trigger guard
-    cb.limb('gloveFabric', gx+0.022, gy+0.024, gz-0.004,  gx+0.016, gy+0.030, gz-0.048, 0.0085, 0.0075, 7, GLV, 2.2);
-    cb.limb('gloveFabric', gx+0.016, gy+0.030, gz-0.048,  gx+0.002, gy+0.028, gz-0.068, 0.0075, 0.0065, 7, GLV, 2.2);
+    cb.limb('gloveFabric', gx+0.022, gy+0.022, gz-0.004,  gx+0.014, gy+0.026, gz-0.044, 0.009, 0.008, 7, GLV, 2.2);
   };
 
   const weapons = [
-    // [0] 紫荆脉冲雪球枪 — CS2 M4A1-S "Printstream / Tsinghua Custom" Tactical Carbine
-    //     Two-tone Arctic Pearl-White Cerakote + Parkerized Dark Gunmetal + Tsinghua Plum & Gold Inlay +
-    //     Hollow Chamfered Octagonal M-LOK Handguard + Fluted Open-Bore Suppressor + Open-Window EOTech Holo!
+    // [0] 紫荆雪球发射筒 — Playful Tsinghua-Purple & Snow-White Trumpet Snow-Blower Cannon
+    //     Plump cylindrical drum + Wide Outward-Flared Megaphone Bell + Side Gumball Snow Hopper (3 visible snowballs!)
+    //     + Warm Gold Pressure Dial + Open Snowflake Holo-Ring Sight (Y = 0.098)!
     make(cb=>{
-      const GM  = [1.05, 1.08, 1.12];  // Crisp parkerized steel
-      const GMD = [0.64, 0.67, 0.72];  // Stealth matte black steel
-      const PLY = [0.96, 0.98, 1.00];  // Stippled tactical polymer
-      const STL = [0.92, 0.94, 0.98];  // Brushed stainless steel
-      const WHT = [0.84, 0.87, 0.92];  // CS2 Printstream Arctic Pearl-White Cerakote
-      const PLU = [0.42, 0.14, 0.56];  // Deep satin anodized Tsinghua Plum accent
-      const GLD = [0.82, 0.66, 0.34];  // Brushed brass/gold precision pins & trim
+      const WHT  = [0.95, 0.97, 1.00];  // Glossy snow-white toy shell
+      const PLU  = [0.52, 0.22, 0.78];  // Cheerful Tsinghua purple body accent
+      const PLU2 = [0.68, 0.42, 0.92];  // Soft lavender trim
+      const GLD  = [0.94, 0.76, 0.34];  // Warm Tsinghua gold trim & gauge bezel
+      const ICE  = [0.42, 0.88, 1.00];  // Sparkling frost-cyan glow
+      const SKY  = [0.76, 0.90, 0.98];  // Soft glacier-white accent
 
-      // 1. Sculpted Multi-Layer Upper Receiver (Arctic White Cerakote chamfered side-profile!)
-      const upperOuter = [[0.065,0.004],[0.395,0.004],[0.395,0.044],[0.375,0.052],[0.082,0.052],[0.065,0.042]];
-      const upperCrown = [[0.075,0.046],[0.390,0.046],[0.382,0.058],[0.085,0.058]];
-      cb.sideExtrude('cerakote', upperOuter, -0.024, 0.024, WHT, 1.8);
-      cb.sideExtrude('gunmetal', upperCrown, -0.019, 0.019, GMD, 2.0);
-      // Recessed Tsinghua-Plum Cerakote racing stripe + fine gold pinstripe along receiver flanks
-      cb.sideExtrude('cerakote', [[0.105,0.016],[0.365,0.016],[0.352,0.028],[0.118,0.028]], -0.0262, -0.0238, PLU, 2.0);
-      cb.sideExtrude('cerakote', [[0.105,0.016],[0.365,0.016],[0.352,0.028],[0.118,0.028]],  0.0238,  0.0262, PLU, 2.0);
-      cb.box('bronze', -0.0255, 0.031, -0.235, 0.002, 0.003, 0.22, GLD, 2.2);
-      cb.box('bronze',  0.0255, 0.031, -0.235, 0.002, 0.003, 0.22, GLD, 2.2);
-      // Right-side recessed ejection port + gleaming brushed stainless bolt carrier + brass deflector prism + forward assist
-      cb.box('polymer',   0.0245, 0.028, -0.255, 0.004, 0.017, 0.082, [0.22,0.24,0.28], 2.0);
-      cb.box('metal',     0.0242, 0.028, -0.255, 0.003, 0.012, 0.072, STL, 2.4);
-      cb.sideExtrude('gunmetal', [[0.175,0.016],[0.212,0.016],[0.198,0.040],[0.175,0.036]], 0.022, 0.033, GM, 2.2); // Brass deflector
-      cb.limb('gunmetal', 0.022, 0.022, -0.165, 0.034, 0.016, -0.125, 0.007, 0.0085, 10, GM, 2.2); // Forward assist
-      // Rear T-handle charging latch
-      cb.bevelBox('gunmetal', 0.000, 0.046, -0.068, 0.052, 0.011, 0.022, 0.0025, GM, 2.2);
-      cb.box('bronze',       -0.022, 0.046, -0.064, 0.012, 0.009, 0.010, GLD, 2.2);
+      // 1. Plump Rounded Cylindrical Snow-Cannon Body (fat toy tube silhouette — ZERO rifle shape!)
+      cb.cylZ('toy', 0.000, 0.012, -0.50, -0.14, 0.052, 0.055, 26, WHT, 1.6);
+      // Rounded dome rear cap + cheerful golden rear fan hub
+      cb.ellipsoid('toy', 0.000, 0.012, -0.14, 0.055, 0.055, 0.040, 10, 22, PLU);
+      cb.cylZ('bronze',   0.000, 0.012, -0.108, -0.096, 0.026, 0.022, 18, GLD, 2.0);
+      cb.ellipsoid('glass', 0.000, 0.012, -0.096, 0.016, 0.016, 0.008, 8, 14, ICE, 0.85);
+      // Decorative Tsinghua-purple & warm-gold chunky toy collar rings
+      cb.tubeZ('toy',    0.000, 0.012, -0.225, -0.185, 0.059, 0.050, 24, PLU, 1.8);
+      cb.tubeZ('bronze', 0.000, 0.012, -0.232, -0.224, 0.060, 0.051, 24, GLD, 2.0);
+      cb.tubeZ('toy',    0.000, 0.012, -0.508, -0.468, 0.059, 0.048, 24, PLU2, 1.8);
+      cb.tubeZ('bronze', 0.000, 0.012, -0.470, -0.462, 0.060, 0.049, 24, GLD, 2.0);
 
-      // 2. Sculpted Machined Lower Receiver (dark gunmetal — flared magwell, trigger guard bow, steel trigger, controls!)
-      const lowerProf = [
-        [0.070,-0.028],[0.120,-0.036],[0.165,-0.044],[0.278,-0.044],
-        [0.292,-0.068],[0.388,-0.062],[0.394,-0.004],[0.388,0.005],[0.072,0.005]
-      ];
-      cb.sideExtrude('gunmetal', lowerProf, -0.022, 0.022, GM, 2.0);
-      // Flared beveled magwell collar
-      cb.sideExtrude('gunmetal', [[0.288,-0.070],[0.391,-0.064],[0.391,-0.052],[0.285,-0.056]], -0.0255, 0.0255, GMD, 2.2);
-      // Arched skeletonized trigger guard + curved stainless match trigger
-      cb.sideExtrude('gunmetal', [[0.172,-0.044],[0.184,-0.066],[0.286,-0.066],[0.294,-0.052],[0.282,-0.058],[0.190,-0.058],[0.180,-0.044]], -0.006, 0.006, GMD, 2.2);
-      cb.sideExtrude('metal',    [[0.222,-0.042],[0.232,-0.042],[0.228,-0.056],[0.218,-0.062],[0.214,-0.059],[0.222,-0.052]], -0.0025, 0.0025, STL, 2.4);
-      // Gold precision takedown pins & safety selector lever
-      for(const uz of [-0.115, -0.365]) cb.rotBox('bronze', 0, -0.012, uz, 0.049, 0.007, 0.007, 0,0,0, GLD, 2.2);
-      cb.rotBox('gunmetal', -0.024, -0.022, -0.178, 0.005, 0.007, 0.022, 0, 0.4, 0, GM, 2.2);
+      // 2. Iconic Wide Outward-Flared Trumpet / Megaphone Snow-Launch Bell (unmistakably playful toy!)
+      cb.taperTubeZ('toy',      0.000, 0.012, -0.710, -0.500, 0.086, 0.054, 0.072, 0.042, 28, PLU, 1.8);
+      cb.taperTubeZ('cerakote', 0.000, 0.012, -0.738, -0.706, 0.093, 0.086, 0.072, 0.070, 28, WHT, 1.6); // Plush snow-white bumper lip
+      cb.tubeZ('bronze',        0.000, 0.012, -0.625, -0.608, 0.074, 0.066, 26, GLD, 2.0); // Golden horn band
+      cb.tubeZ('glass',         0.000, 0.012, -0.680, -0.648, 0.070, 0.064, 24, ICE, 1.0, 0.90); // Frost inner glow ring
+      // Ready-to-launch plump snowball nestled inside the wide trumpet throat!
+      cb.ellipsoid('snow',      0.000, 0.012, -0.585, 0.038, 0.038, 0.038, 8, 14, [1.0,1.0,1.0], 0.14);
 
-      // 3. Buffer Tube + Angled Crane Tactical Stock extending rearward
-      cb.cylZ('gunmetal', 0.000, 0.016, -0.075, 0.135, 0.0185, 0.0185, 18, GMD, 2.0);
-      cb.sideExtrude('polymer', [[-0.145,-0.058],[-0.015,-0.014],[0.035,0.030],[-0.145,0.036]], -0.023, 0.023, PLY, 2.0);
-      cb.sideExtrude('cerakote', [[-0.135,-0.010],[-0.020,0.002],[-0.020,0.032],[-0.135,0.034]], -0.026, 0.026, WHT, 1.8);
+      // 3. Cute Side-Mounted Snowball Gumball Hopper (left shoulder, angled up so 3 stacked snowballs gleam cleanly!)
+      cb.limb('toy',    -0.036, 0.038, -0.34, -0.062, 0.058, -0.34, 0.020, 0.024, 16, PLU, 1.8); // Feed chute
+      cb.limb('toy',    -0.054, 0.052, -0.34, -0.062, 0.058, -0.34, 0.027, 0.027, 16, GLD, 2.0); // Bright gold collar
+      // Three plump white snowballs stacked neatly inside a crisp open translucent hopper ring!
+      cb.ellipsoid('snow',  -0.072, 0.070, -0.345, 0.019, 0.019, 0.019, 8, 12, [1,1,1], 0.16);
+      cb.ellipsoid('snow',  -0.088, 0.090, -0.335, 0.018, 0.018, 0.018, 8, 12, [0.96,0.99,1.0], 0.16);
+      cb.ellipsoid('snow',  -0.072, 0.100, -0.355, 0.017, 0.017, 0.017, 8, 12, [0.98,0.99,1.0], 0.16);
+      cb.cyl('toy',         -0.078, 0.114, 0.124, -0.345, 0.028, 0.024, 16, PLU2); // Cute rounded purple hopper lid
+      cb.ellipsoid('toy',   -0.078, 0.125, -0.345, 0.012, 0.008, 0.012, 6, 10, GLD); // Gold lid knob
 
-      // 4. Swept Ergonomic Pistol Grip & Gently Curved Tactical Cryo-PMAG
-      const gripProf = [[0.105,-0.152],[0.162,-0.145],[0.186,-0.042],[0.136,-0.034],[0.114,-0.062]];
-      cb.sideExtrude('polymer', gripProf, -0.0165, 0.0165, PLY, 2.2);
-      cb.sideExtrude('cerakote', [[0.115,-0.138],[0.148,-0.134],[0.168,-0.054],[0.136,-0.050]], -0.0182, 0.0182, WHT, 2.0); // Side grip inlay
-      const magProf = [[0.296,-0.060],[0.376,-0.056],[0.394,-0.148],[0.410,-0.205],[0.332,-0.214],[0.314,-0.148]];
-      cb.sideExtrude('polymer', magProf, -0.0145, 0.0145, PLY, 2.2);
-      // Extended Arctic-White Cerakote mag baseplate + recessed glowing frost witness window
-      cb.sideExtrude('cerakote', [[0.328,-0.222],[0.415,-0.212],[0.412,-0.194],[0.330,-0.202]], -0.0175, 0.0175, WHT, 2.0);
-      cb.sideExtrude('glass',    [[0.334,-0.172],[0.368,-0.168],[0.358,-0.095],[0.326,-0.099]], -0.0155, 0.0155, [0.45,0.88,1.0], 1.2, 0.75);
+      // 4. Cute Pressure Gauge Dial on Left Flank + Cozy Ergonomic Handle Loop
+      cb.limb('toy', -0.048, 0.012, -0.255, -0.062, 0.012, -0.255, 0.018, 0.018, 16, GLD, 2.0);
+      cb.ellipsoid('glass', -0.062, 0.012, -0.255, 0.005, 0.014, 0.014, 6, 12, [0.82,0.96,1.0], 0.65);
+      // Rounded chunky bubble-blower handle + soft underside cradle
+      cb.limb('toy', 0.000, -0.036, -0.21, 0.000, -0.140, -0.175, 0.018, 0.021, 14, SKY, 1.6);
+      cb.limb('toy', 0.000, -0.140, -0.175, 0.000, -0.125, -0.265, 0.015, 0.014, 12, PLU2, 1.8);
+      cb.limb('toy', 0.000, -0.125, -0.265, 0.000, -0.042, -0.300, 0.014, 0.016, 12, PLU2, 1.8);
+      cb.ellipsoid('toy', 0.000, -0.042, -0.445, 0.036, 0.020, 0.062, 8, 14, SKY); // Smooth rounded front hand cradle
 
-      // 5. Hollow Chamfered Octagonal M-LOK Handguard (segs=8, rot0=PI/8 -> crisp real tactical forend!)
-      cb.taperTubeZ('cerakote', 0.000, 0.020, -0.650, -0.392, 0.0295, 0.0305, 0.0235, 0.0245, 8, WHT, 2.0, 0, Math.PI/8);
-      // Dark parkerized barrel-nut clamping collar & front crown cap
-      cb.tubeZ('gunmetal', 0.000, 0.020, -0.416, -0.390, 0.032, 0.023, 8, GMD, 2.2, 0, Math.PI/8);
-      cb.tubeZ('gunmetal', 0.000, 0.020, -0.656, -0.640, 0.031, 0.023, 8, GMD, 2.2, 0, Math.PI/8);
-      // Milled dark M-LOK ventilation slot inlays along sides & upper 45° chamfers + plum accent block
-      for(let k=0;k<4;k++){
-        const sz = -0.445 - k * 0.052;
-        cb.box('polymer', -0.0278, 0.020, sz, 0.003, 0.0085, 0.034, [0.16,0.18,0.22], 2.0);
-        cb.box('polymer',  0.0278, 0.020, sz, 0.003, 0.0085, 0.034, [0.16,0.18,0.22], 2.0);
-        cb.rotBox('polymer', -0.020, 0.039, sz, 0.003, 0.007, 0.030, 0, 0, -0.785, [0.16,0.18,0.22], 2.0);
-        cb.rotBox('polymer',  0.020, 0.039, sz, 0.003, 0.007, 0.030, 0, 0,  0.785, [0.16,0.18,0.22], 2.0);
-      }
-      cb.box('cerakote', -0.0295, 0.020, -0.445, 0.004, 0.011, 0.038, PLU, 2.2); // Plum QD sling socket
-      // Gleaming brushed stainless barrel + gas tube visible inside hollow handguard & extending forward!
-      cb.cylZ('metal',    0.000, 0.020, -0.745, -0.380, 0.0125, 0.014, 20, STL, 2.6);
-      cb.cylZ('metal',    0.000, 0.037, -0.620, -0.385, 0.0035, 0.0035, 10, STL, 2.4); // Stainless gas tube
-      cb.cylZ('glass',    0.000, 0.001, -0.640, -0.400, 0.0075, 0.0075, 12, [0.40,0.86,1.0], 1.2, 0.85); // Cryo manifold
-      cb.bevelBox('gunmetal', 0.000, 0.024, -0.668, 0.020, 0.032, 0.026, 0.003, GM, 2.2); // Low-profile gas block
+      // 5. Playful Open Circular Gold Snowflake Ring Sight (centered at Y = 0.098 -> clean ADS!)
+      cb.cyl('toy',   0.000, 0.062, 0.078, -0.265, 0.006, 0.008, 12, GLD);
+      cb.tubeZ('toy', 0.000, 0.098, -0.272, -0.258, 0.023, 0.0195, 24, GLD, 2.2);
+      cb.box('snow',  0.000, 0.098, -0.265, 0.0032, 0.0032, 0.002, ICE, 0.5, 3.0);
+      cb.box('snow',  0.000, 0.109, -0.265, 0.0014, 0.0050, 0.002, ICE, 0.5, 2.6);
+      cb.box('snow',  0.000, 0.087, -0.265, 0.0014, 0.0050, 0.002, ICE, 0.5, 2.6);
+      cb.box('snow', -0.011, 0.098, -0.265, 0.0050, 0.0014, 0.002, ICE, 0.5, 2.6);
+      cb.box('snow',  0.011, 0.098, -0.265, 0.0050, 0.0014, 0.002, ICE, 0.5, 2.6);
 
-      // 6. Iconic CS2 M4A1-S Open-Bore Fluted Tactical Suppressor (hollow dark muzzle!)
-      cb.cylZ('bronze',    0.000, 0.020, -0.752, -0.722, 0.018, 0.016, 18, GLD, 2.4); // Gold QD mount ring
-      cb.tubeZ('gunmetal', 0.000, 0.020, -0.925, -0.742, 0.0215, 0.0125, 22, GMD, 2.2); // Main hollow suppressor tube
-      cb.taperTubeZ('gunmetal', 0.000, 0.020, -0.935, -0.922, 0.0185, 0.0215, 0.012, 0.0125, 22, GM, 2.2); // Chamfered muzzle crown
-      for(let k=0;k<3;k++){
-        const rz = -0.775 - k * 0.052;
-        cb.tubeZ('gunmetal', 0.000, 0.020, rz - 0.007, rz + 0.007, 0.0232, 0.020, 20, GM, 2.2); // Cooling rings
-      }
-      cb.tubeZ('cerakote', 0.000, 0.020, -0.818, -0.806, 0.0224, 0.020, 20, PLU, 2.2); // Signature Tsinghua plum suppressor ring
-
-      // 7. Full Top Picatinny Rail (15 milled steel slots) + Folding Front Iron Sight
-      cb.bevelBox('gunmetal', 0.000, 0.055, -0.375, 0.022, 0.007, 0.55, 0.0015, GMD, 2.4);
-      for(let k=0;k<15;k++) cb.box('gunmetal', 0.000, 0.060, -0.125 - k * 0.036, 0.024, 0.0045, 0.015, GM, 2.4);
-      // Low-profile folded front backup iron sight at tip of handguard
-      cb.sideExtrude('gunmetal', [[0.605,0.060],[0.642,0.060],[0.638,0.072],[0.610,0.070]], -0.011, 0.011, GM, 2.4);
-
-      // 8. Open-Window CS2 EOTech EXPS3 Holographic Sight (optical center at Y = 0.094 -> true ADS alignment!)
-      cb.sideExtrude('gunmetal', [[0.195,0.060],[0.312,0.060],[0.305,0.075],[0.198,0.075]], -0.020, 0.020, GMD, 2.2); // QD Base
-      cb.sideExtrude('cerakote', [[0.258,0.073],[0.310,0.073],[0.304,0.094],[0.262,0.094]], -0.017, 0.017, WHT, 2.0); // Front battery hood
-      // Thin sculpted protective outer hood (wide open unobstructed viewing window!)
-      const hoodStrut = [[0.200,0.073],[0.268,0.073],[0.264,0.114],[0.252,0.120],[0.212,0.120],[0.200,0.112]];
-      cb.sideExtrude('gunmetal', hoodStrut, -0.0235, -0.0195, GM, 2.2);
-      cb.sideExtrude('gunmetal', hoodStrut,  0.0195,  0.0235, GM, 2.2);
-      cb.bevelBox('gunmetal', 0.000, 0.117, -0.234, 0.047, 0.0065, 0.056, 0.0018, GM, 2.2); // Top arch
-      cb.cyl('bronze', 0.022, 0.082, 0.088, -0.232, 0.005, 0.005, 10, GLD); // Windage drum
-      // Open unobstructed holographic window + razor-crisp self-lit crimson reticle (center dot + 4 ring ticks!)
-      cb.box('snow',  0.000, 0.094, -0.231, 0.0026, 0.0026, 0.002, [1.0, 0.16, 0.14], 0.5, 3.2); // Center crimson dot
-      cb.box('snow',  0.000, 0.103, -0.231, 0.0013, 0.0038, 0.002, [1.0, 0.18, 0.14], 0.5, 3.1); // Top tick
-      cb.box('snow',  0.000, 0.085, -0.231, 0.0013, 0.0038, 0.002, [1.0, 0.18, 0.14], 0.5, 3.1); // Bottom tick
-      cb.box('snow', -0.009, 0.094, -0.231, 0.0038, 0.0013, 0.002, [1.0, 0.18, 0.14], 0.5, 3.1); // Left tick
-      cb.box('snow',  0.009, 0.094, -0.231, 0.0038, 0.0013, 0.002, [1.0, 0.18, 0.14], 0.5, 3.1); // Right tick
-
-      // 9. Sculpted Low-Profile Angled Foregrip + Articulated Gloved Hands (C-clamp!)
-      cb.sideExtrude('polymer', [[0.455,-0.006],[0.568,-0.006],[0.556,-0.022],[0.488,-0.036],[0.462,-0.034]], -0.014, 0.014, PLY, 2.2);
-      addTacticalHands(cb, { fore:[0.0, -0.016, -0.515], foreW:0.029, thumbY:0.044, grip:[0.0, -0.090, -0.145] });
+      addWinterHands(cb, { fore:[0.0, -0.046, -0.455], foreW:0.044, thumbY:0.008, grip:[0.0, -0.092, -0.185] });
     }),
 
-    // [1] 荷塘冰霜连发器 — CS2 KRISS Vector / MP9 Frost-Slate Tactical PDW
-    //     Signature angular swept-down Vector receiver + Frost-Slate Steel Blue Cerakote +
-    //     Angled Extended Cryo-Stick Magazine + Open-Tube Aimpoint Micro T-2 with Ice-Cyan Dot!
+    // [1] 冰霜小风车吹雪机 — Adorable Glacier-Cyan Handheld Mini Snow-Blower / Wind-Fan Toy
+    //     Chubby Hair-Dryer-Shaped Turbine Drum + 4-Blade Lemon-Yellow Pinwheel Intake + Plump Cryo Thermos Jar!
     make(cb=>{
-      const GM  = [1.05, 1.08, 1.14];
-      const GMD = [0.60, 0.64, 0.72];
-      const PLY = [0.95, 0.97, 1.00];
-      const STL = [0.92, 0.95, 1.00];
-      const FRB = [0.22, 0.36, 0.52];  // Frost-Slate tactical steel-blue Cerakote
-      const SLV = [0.78, 0.84, 0.92];  // Arctic brushed-silver Cerakote accents
-      const ICE = [0.26, 0.88, 1.00];  // Cryo glow
+      const ICEB = [0.28, 0.72, 0.96];  // Cheerful glacier sky-blue body
+      const WHT  = [0.95, 0.98, 1.00];  // Crisp snow-white trim
+      const YEL  = [1.00, 0.82, 0.24];  // Sunny lemon-yellow pinwheel & bumper
+      const ICE  = [0.38, 0.92, 1.00];  // Glowing frost core
+      const GLD  = [0.94, 0.76, 0.34];  // Warm gold ring sight
 
-      // 1. Iconic Swept-Down Angular KRISS Vector Upper + Forward Recoil Housing!
-      const vecUpper = [[0.060,0.014],[0.520,0.014],[0.512,0.048],[0.495,0.056],[0.075,0.056],[0.060,0.044]];
-      const vecLower = [
-        [0.085,-0.024],[0.215,-0.024],[0.248,-0.076],[0.445,-0.072],
-        [0.488,-0.036],[0.516,0.016],[0.085,0.016]
-      ];
-      cb.sideExtrude('gunmetal', vecUpper, -0.024, 0.024, GM, 2.0);
-      cb.sideExtrude('cerakote', vecLower, -0.025, 0.025, FRB, 1.9);
-      // Chamfered Arctic-Silver outer cheek armor plates + milled angled cooling gills
-      cb.sideExtrude('cerakote', [[0.258,-0.060],[0.435,-0.056],[0.472,-0.016],[0.460,0.012],[0.242,0.012]], -0.028, -0.0245, SLV, 2.0);
-      cb.sideExtrude('cerakote', [[0.258,-0.060],[0.435,-0.056],[0.472,-0.016],[0.460,0.012],[0.242,0.012]],  0.0245,  0.028, SLV, 2.0);
-      for(let k=0;k<3;k++){
-        const gz = -0.34 - k * 0.034;
-        cb.rotBox('polymer', -0.0285, -0.016, gz, 0.003, 0.028, 0.010, 0, 0.35, 0, [0.14,0.16,0.20], 2.0);
-        cb.rotBox('polymer',  0.0285, -0.016, gz, 0.003, 0.028, 0.010, 0, 0.35, 0, [0.14,0.16,0.20], 2.0);
+      // 1. Chubby Rounded Handheld Blower Turbine Drum (distinct hair-dryer/leaf-blower silhouette!)
+      cb.cylZ('toy',      0.000, 0.022, -0.41, -0.15, 0.058, 0.064, 26, ICEB, 1.6);
+      cb.tubeZ('cerakote',0.000, 0.022, -0.165, -0.135, 0.067, 0.052, 26, WHT, 1.6); // Rear white intake bezel
+      // Cute 4-blade sunny lemon-yellow pinwheel fan visible inside rear blower intake!
+      cb.ellipsoid('bronze', 0.000, 0.022, -0.152, 0.014, 0.014, 0.012, 8, 12, GLD);
+      for(let k=0;k<4;k++){
+        const a = k * Math.PI * 0.5 + 0.35;
+        cb.rotBox('toy', Math.cos(a)*0.028, 0.022 + Math.sin(a)*0.028, -0.154, 0.036, 0.013, 0.004, 0.25, 0, a, YEL, 1.8);
       }
-      // Twin glowing cryo-coolant side manifold tubes recessed along upper flanks!
-      cb.cylZ('glass', -0.025, 0.030, -0.46, -0.22, 0.0055, 0.0055, 12, ICE, 1.0, 0.95);
-      cb.cylZ('glass',  0.025, 0.030, -0.46, -0.22, 0.0055, 0.0055, 12, ICE, 1.0, 0.95);
-      // Folding side-charging handle on left + recessed ejection port on right
-      cb.limb('metal', -0.024, 0.036, -0.41, -0.044, 0.036, -0.39, 0.0045, 0.006, 8, STL, 2.2);
-      cb.box('polymer', 0.025, 0.036, -0.30, 0.004, 0.015, 0.068, [0.16,0.18,0.22], 2.0);
-      cb.box('metal',   0.0245, 0.036, -0.30, 0.003, 0.010, 0.058, STL, 2.4);
+      // Snow-white rounded top bonnet & sunny yellow side Racing Bumper
+      cb.ellipsoid('cerakote', 0.000, 0.064, -0.28, 0.044, 0.024, 0.118, 10, 18, WHT);
+      cb.tubeZ('toy',          0.000, 0.022, -0.32, -0.29, 0.063, 0.055, 24, YEL, 1.8);
+      // Twin glowing frost-crystal side pods
+      cb.ellipsoid('glass', -0.062, 0.022, -0.26, 0.010, 0.018, 0.058, 8, 12, ICE, 0.85);
+      cb.ellipsoid('glass',  0.062, 0.022, -0.26, 0.010, 0.018, 0.058, 8, 12, ICE, 0.85);
 
-      // 2. Compact Side-Folding Skeleton Stock + Swept Grip + Forward-Angled Extended Cryo Magazine
-      cb.cylZ('gunmetal', 0.000, 0.028, -0.068, 0.11, 0.011, 0.012, 12, GMD, 2.2);
-      cb.cylZ('gunmetal', 0.000, -0.012, -0.072, 0.10, 0.008, 0.009, 10, GMD, 2.2);
-      cb.sideExtrude('polymer', [[0.095,-0.142],[0.150,-0.136],[0.174,-0.022],[0.122,-0.020]], -0.016, 0.016, PLY, 2.2);
-      cb.sideExtrude('gunmetal', [[0.166,-0.024],[0.176,-0.048],[0.242,-0.048],[0.250,-0.024],[0.236,-0.041],[0.182,-0.041],[0.174,-0.024]], -0.006, 0.006, GMD, 2.2);
-      // Iconic forward-cant Vector extended stick magazine with frosted cryo charge bar!
-      const smgMag = [[0.305,-0.066],[0.365,-0.066],[0.415,-0.215],[0.352,-0.224]];
-      cb.sideExtrude('polymer',  smgMag, -0.0135, 0.0135, PLY, 2.2);
-      cb.sideExtrude('cerakote', [[0.348,-0.230],[0.420,-0.220],[0.416,-0.204],[0.350,-0.212]], -0.0165, 0.0165, SLV, 2.0);
-      cb.sideExtrude('glass',    [[0.338,-0.185],[0.356,-0.182],[0.342,-0.090],[0.324,-0.093]], -0.0148, 0.0148, ICE, 1.2, 0.90);
+      // 2. Wide Flared Snow-White & Lemon-Yellow Blower Spout (short, chunky, super friendly!)
+      cb.taperTubeZ('cerakote', 0.000, 0.022, -0.560, -0.405, 0.072, 0.056, 0.058, 0.044, 26, WHT, 1.6);
+      cb.taperTubeZ('toy',      0.000, 0.022, -0.588, -0.556, 0.078, 0.072, 0.058, 0.056, 26, YEL, 1.8);
+      cb.tubeZ('glass',         0.000, 0.022, -0.545, -0.515, 0.058, 0.050, 22, ICE, 1.0, 0.95);
+      cb.ellipsoid('snow',      0.000, 0.022, -0.480, 0.032, 0.032, 0.032, 8, 14, [1,1,1], 0.15);
 
-      // 3. Ventilated Shroud, Heavy Brushed Stainless Barrel & Open-Bore Multi-Port Flash Compensator
-      cb.tubeZ('gunmetal', 0.000, 0.016, -0.585, -0.505, 0.023, 0.017, 8, GMD, 2.2, 0, Math.PI/8);
-      cb.cylZ('metal',     0.000, 0.016, -0.625, -0.495, 0.0125, 0.014, 18, STL, 2.5);
-      cb.taperTubeZ('gunmetal', 0.000, 0.016, -0.695, -0.618, 0.0195, 0.021, 0.0125, 0.013, 18, GM, 2.4);
-      for(let k=0;k<3;k++){
-        const cz = -0.635 - k * 0.020;
-        cb.box('polymer', -0.020, 0.016, cz, 0.004, 0.009, 0.010, [0.12,0.14,0.18], 2.0);
-        cb.box('polymer',  0.020, 0.016, cz, 0.004, 0.009, 0.010, [0.12,0.14,0.18], 2.0);
-      }
+      // 3. Plump Translucent Frost Thermos Jar underneath (paint-sprayer / snow-cone bottle look!)
+      cb.cyl('toy',      0.000, -0.052, -0.032, -0.375, 0.026, 0.028, 18, WHT); // Screw cap
+      cb.cyl('glass',    0.000, -0.148, -0.052, -0.375, 0.035, 0.035, 20, ICE, 0, 1.0, 0.72); // Glowing icy snow jar
+      cb.ellipsoid('toy',0.000, -0.150, -0.375, 0.036, 0.014, 0.036, 8, 16, ICEB); // Rounded jar bottom
+      cb.ellipsoid('snow', 0.000, -0.105, -0.375, 0.026, 0.034, 0.026, 8, 12, [1,1,1], 0.25); // Snow swirl inside jar
 
-      // 4. Full Top Picatinny Rail + Open-Tube Aimpoint Micro T-2 Optic (center Y = 0.090 -> true ADS!)
-      cb.bevelBox('gunmetal', 0.000, 0.056, -0.30, 0.022, 0.007, 0.42, 0.0015, GMD, 2.4);
-      for(let k=0;k<11;k++) cb.box('gunmetal', 0.000, 0.061, -0.12 - k * 0.036, 0.024, 0.0045, 0.015, GM, 2.4);
-      // Skeletonized angled riser mount
-      cb.sideExtrude('gunmetal', [[0.215,0.060],[0.295,0.060],[0.285,0.075],[0.222,0.075]], -0.013, 0.013, GMD, 2.2);
-      // True open-bore cylindrical Aimpoint tube (look straight through the hood!)
-      cb.tubeZ('gunmetal', 0.000, 0.090, -0.305, -0.200, 0.0195, 0.0158, 22, GM, 2.2);
-      cb.taperTubeZ('gunmetal', 0.000, 0.090, -0.314, -0.302, 0.021, 0.0195, 0.0165, 0.0158, 22, GMD, 2.2); // Front rim
-      cb.cyl('gunmetal', 0.000, 0.108, 0.116, -0.252, 0.0055, 0.0055, 12, GMD); // Top turret
-      cb.rotBox('cerakote', 0.020, 0.090, -0.252, 0.008, 0.011, 0.011, 0,0,0, FRB, 2.2); // Side battery dial
-      // Open see-through Aimpoint tube with glowing ice-cyan reticle dot centered inside!
-      cb.box('snow',   0.000, 0.090, -0.248, 0.0026, 0.0026, 0.002, [0.25, 0.95, 1.0], 0.5, 3.2);
+      // 4. Ergonomic Rounded Blower Handle + Cute Bright-Gold Ring Sight (center Y = 0.104 -> clean ADS!)
+      cb.limb('toy', 0.000, -0.034, -0.195, 0.000, -0.138, -0.160, 0.019, 0.021, 14, WHT, 1.6);
+      cb.cyl('toy',   0.000, 0.078, 0.086, -0.265, 0.006, 0.0075, 12, GLD);
+      cb.tubeZ('toy', 0.000, 0.104, -0.272, -0.258, 0.021, 0.0175, 24, GLD, 2.2);
+      cb.box('snow',  0.000, 0.104, -0.265, 0.0030, 0.0030, 0.002, ICE, 0.5, 3.0);
 
-      // 5. Compact Vertical Foregrip + Sculpted Gloved Hands
-      cb.sideExtrude('polymer', [[0.432,-0.072],[0.468,-0.070],[0.476,-0.125],[0.442,-0.125]], -0.013, 0.013, PLY, 2.2);
-      addTacticalHands(cb, { fore:[0.0, -0.056, -0.452], foreW:0.024, thumbY:0.008, grip:[0.0, -0.078, -0.135] });
+      addWinterHands(cb, { fore:[0.0, -0.088, -0.375], foreW:0.038, thumbY:-0.042, grip:[0.0, -0.086, -0.172] });
     }),
 
-    // [2] 极寒聚能狙雪仪 — CS2 AWP "Arctic / Tsinghua Precision" Bolt-Action Marksman Rifle
-    //     Iconic open-thumbhole Olive-Drab Cerakote AWP chassis + Fluted Brushed-Stainless Match Barrel +
-    //     3-Chamber Tank Muzzle Brake + Multi-Bell Open Optical Sniper Scope with Knurled Brass Turrets!
+    // [2] 童年松木大弹弓 — Iconic Hand-Carved Warm Wooden Y-Fork Slingshot!
+    //     ZERO firearm shape! Warm carved maple/walnut Y-fork + Tsinghua-Purple knit handle wrap +
+    //     Twin stretched purple elastic rubber bands + Stitched tan leather pouch holding a giant gleaming snowball!
     make(cb=>{
-      const GM  = [1.04, 1.07, 1.12];
-      const GMD = [0.60, 0.63, 0.68];
-      const PLY = [0.95, 0.97, 1.00];
-      const STL = [0.92, 0.95, 0.99];
-      const OLV = [0.24, 0.31, 0.20];  // Classic CS:GO AWP Tactical Olive-Drab Cerakote!
-      const OLV2= [0.18, 0.24, 0.15];  // Darker shadow olive panel trim
-      const PLU = [0.42, 0.14, 0.56];  // Subtle Tsinghua Plum competition accent stripe
-      const BRS = [0.84, 0.68, 0.34];  // Knurled brass scope turrets
+      const WD   = [0.76, 0.52, 0.30];  // Warm hand-carved honey walnut/maple wood
+      const WD2  = [0.58, 0.38, 0.20];  // Deeper carved wood accent & leather pouch
+      const WRAP = [0.54, 0.22, 0.78];  // Cozy Tsinghua-purple knitted grip wrap
+      const BAND = [0.68, 0.30, 0.96];  // Bright elastic purple slingshot rubber bands
+      const GLD  = [0.94, 0.76, 0.34];  // Brass collar bands
+      const GLV  = [0.92, 0.94, 0.98];
+      const SLV  = [0.24, 0.30, 0.44];
+      const CUF  = [0.50, 0.22, 0.68];
 
-      // 1. Iconic CS:GO AWP Open-Thumbhole Chassis (4 joined sideExtrude profiles -> genuine hollow thumbhole!)
-      // Forend + receiver bedding block
-      const chassisFore = [
-        [0.140,-0.044],[0.420,-0.044],[0.560,-0.034],[0.648,-0.022],
-        [0.654,0.006],[0.450,0.012],[0.140,0.012]
-      ];
-      cb.sideExtrude('cerakote', chassisFore, -0.024, 0.024, OLV, 1.9);
-      // Darker olive textured forend side grip panels + Tsinghua plum/gold competition accent
-      cb.sideExtrude('cerakote', [[0.415,-0.036],[0.618,-0.020],[0.618,0.002],[0.415,0.002]], -0.0265, -0.0235, OLV2, 2.0);
-      cb.sideExtrude('cerakote', [[0.415,-0.036],[0.618,-0.020],[0.618,0.002],[0.415,0.002]],  0.0235,  0.0265, OLV2, 2.0);
-      cb.box('cerakote', -0.0252, -0.014, -0.28, 0.003, 0.008, 0.21, PLU, 2.2);
-      cb.box('cerakote',  0.0252, -0.014, -0.28, 0.003, 0.008, 0.21, PLU, 2.2);
-      cb.box('bronze',   -0.0254, -0.007, -0.28, 0.002, 0.0025, 0.21, BRS, 2.2);
-      cb.box('bronze',    0.0254, -0.007, -0.28, 0.002, 0.0025, 0.21, BRS, 2.2);
-      // Pistol grip forming front edge of thumbhole
-      cb.sideExtrude('cerakote', [[0.105,-0.142],[0.158,-0.136],[0.184,-0.038],[0.136,-0.034]], -0.0185, 0.0185, OLV, 2.0);
-      cb.sideExtrude('polymer',  [[0.114,-0.132],[0.152,-0.128],[0.172,-0.048],[0.138,-0.046]], -0.020,  0.020,  PLY, 2.2);
-      // Lower stock strut & rear buttstock framing the open thumbhole cleanly!
-      cb.sideExtrude('cerakote', [[-0.145,-0.136],[0.118,-0.140],[0.116,-0.106],[-0.145,-0.092]], -0.018, 0.018, OLV, 2.0);
-      cb.sideExtrude('cerakote', [[-0.145,-0.096],[-0.075,-0.096],[-0.068,0.018],[-0.145,0.020]], -0.021, 0.021, OLV, 2.0);
-      cb.sideExtrude('cerakote', [[-0.080,-0.022],[0.152,-0.026],[0.148,0.014],[-0.080,0.018]],  -0.021, 0.021, OLV, 2.0);
-      // Adjustable matte black polymer cheek riser + thick rubber recoil buttpad
-      cb.sideExtrude('polymer',  [[-0.125,0.014],[0.035,0.012],[0.028,0.032],[-0.122,0.034]], -0.023, 0.023, PLY, 2.0);
-      cb.sideExtrude('polymer',  [[-0.165,-0.138],[-0.143,-0.138],[-0.143,0.022],[-0.165,0.022]], -0.022, 0.022, PLY, 2.2);
-      // Trigger guard & detachable 5rd steel sniper magazine
-      cb.sideExtrude('gunmetal', [[0.176,-0.040],[0.186,-0.064],[0.268,-0.064],[0.275,-0.040],[0.262,-0.056],[0.192,-0.056],[0.184,-0.040]], -0.007, 0.007, GMD, 2.2);
-      cb.sideExtrude('gunmetal', [[0.278,-0.114],[0.382,-0.110],[0.384,-0.040],[0.276,-0.040]], -0.014, 0.014, GMD, 2.2);
-      cb.box('bronze', 0.000, -0.115, -0.330, 0.031, 0.006, 0.110, BRS, 2.2);
-
-      // 2. Machined Cylindrical-Top Steel Action Receiver + Fluted Stainless Bolt & Curved Bolt Handle!
-      cb.bevelBox('gunmetal', 0.000, 0.022, -0.30, 0.042, 0.032, 0.31, 0.008, GM, 2.0);
-      cb.cylZ('gunmetal',     0.000, 0.030, -0.455, -0.145, 0.0205, 0.0205, 20, GM, 2.0);
-      // Open ejection port revealing gleaming stainless fluted bolt body + swept bolt handle & teardrop knob!
-      cb.box('polymer',   0.019, 0.030, -0.305, 0.007, 0.015, 0.095, [0.12,0.14,0.18], 2.0);
-      cb.cylZ('metal',    0.006, 0.030, -0.355, -0.220, 0.0125, 0.0125, 16, STL, 2.6);
-      cb.cylZ('gunmetal', 0.000, 0.030, -0.150, -0.128, 0.014, 0.012, 16, GMD, 2.2); // Bolt shroud
-      cb.limb('metal',    0.018, 0.026, -0.185, 0.052, 0.014, -0.172, 0.0055, 0.005, 10, STL, 2.4);
-      cb.limb('metal',    0.052, 0.014, -0.172, 0.062, -0.004, -0.166, 0.005, 0.0045, 10, STL, 2.4);
-      cb.ellipsoid('gunmetal', 0.066, -0.011, -0.164, 0.011, 0.0125, 0.011, 8, 12, GMD); // Tactical bolt knob
-
-      // 3. Long Heavy Free-Floated Fluted Stainless Match Barrel + 3-Chamber Tank Muzzle Brake!
-      cb.cylZ('metal', 0.000, 0.026, -1.045, -0.445, 0.0122, 0.0165, 22, STL, 2.8);
-      // 4 dark machined longitudinal barrel fluting grooves!
+      // 1. Hand-Carved Wooden Handle + Cozy Purple Grip Wrap + Rounded Pommel
+      cb.limb('wood', 0.000, -0.145, -0.345,  0.000, -0.018, -0.372, 0.021, 0.024, 16, WD, 1.8);
+      cb.ellipsoid('wood', 0.000, -0.148, -0.344, 0.024, 0.016, 0.024, 8, 14, WD2);
+      cb.ellipsoid('wood', 0.000, -0.014, -0.374, 0.027, 0.024, 0.024, 8, 14, WD); // Smooth sculpted Y-crotch
+      // Cozy ribbed Tsinghua-purple grip wraps around handle
       for(let k=0;k<4;k++){
-        const a = Math.PI/4 + k * Math.PI/2;
-        cb.cylZ('gunmetal', Math.cos(a)*0.0125, 0.026 + Math.sin(a)*0.0125, -0.97, -0.50, 0.0024, 0.0030, 6, GMD, 2.4);
-      }
-      // Sculpted 3-chamber heavy rectangular-chamfered tank muzzle brake + open bore!
-      cb.sideExtrude('gunmetal', [[1.035,0.012],[1.125,0.012],[1.132,0.018],[1.132,0.034],[1.125,0.040],[1.035,0.040]], -0.021, 0.021, GMD, 2.4);
-      cb.tubeZ('gunmetal', 0.000, 0.026, -1.138, -1.122, 0.014, 0.0095, 16, GM, 2.4);
-      for(let k=0;k<3;k++){
-        const bz = -1.052 - k * 0.026;
-        cb.box('polymer', -0.0215, 0.026, bz, 0.004, 0.016, 0.014, [0.10,0.12,0.15], 2.0);
-        cb.box('polymer',  0.0215, 0.026, bz, 0.004, 0.016, 0.014, [0.10,0.12,0.15], 2.0);
+        const ty = -0.118 + k * 0.022, tz = -0.351 - k * 0.0046;
+        cb.limb('terracotta', 0.000, ty, tz, 0.000, ty + 0.015, tz - 0.003, 0.0235, 0.024, 14, WRAP, 2.2);
       }
 
-      // 4. Museum-Grade Variable Sniper Scope (centered at Y = 0.092 -> pulls dead-center on ADS!)
-      cb.bevelBox('gunmetal', 0.000, 0.052, -0.30, 0.022, 0.007, 0.29, 0.0015, GMD, 2.4); // Scope Picatinny rail
-      // Dual heavy bolted 30mm scope rings
-      for(const rz of [-0.232, -0.388]){
-        cb.bevelBox('gunmetal', 0.000, 0.068, rz, 0.024, 0.026, 0.022, 0.0025, GMD, 2.2);
-        cb.tubeZ('gunmetal',    0.000, 0.092, rz - 0.012, rz + 0.012, 0.022, 0.016, 20, GM, 2.2);
-        cb.box('metal', -0.022, 0.092, rz, 0.005, 0.005, 0.005, STL, 2.4); // Ring clamp screw
-        cb.box('metal',  0.022, 0.092, rz, 0.005, 0.005, 0.005, STL, 2.4);
-      }
-      // Main 30mm tube + flared open ocular eyepiece bell (rear) + flared open objective bell + sunshade (front)!
-      cb.cylZ('gunmetal',       0.000, 0.092, -0.440, -0.205, 0.0162, 0.0162, 22, GMD, 2.2);
-      cb.cylZ('gunmetal',       0.000, 0.092, -0.222, -0.196, 0.0202, 0.0192, 20, GM,  2.4); // Knurled zoom ring
-      cb.taperTubeZ('gunmetal', 0.000, 0.092, -0.202, -0.112, 0.0175, 0.0245, 0.0140, 0.0212, 24, GM, 2.2); // Open ocular bell
-      cb.cylZ('glass',          0.000, 0.092, -0.148, -0.144, 0.0195, 0.0195, 20, [0.22,0.52,0.92], 0.6, 0.35); // Coated ocular glass
-      cb.taperTubeZ('gunmetal', 0.000, 0.092, -0.535, -0.435, 0.0295, 0.0168, 0.0258, 0.0138, 24, GM, 2.2); // Flared objective bell
-      cb.tubeZ('gunmetal',      0.000, 0.092, -0.620, -0.532, 0.0295, 0.0260, 24, GMD, 2.2); // Extended objective sunshade!
-      cb.cylZ('glass',          0.000, 0.092, -0.555, -0.550, 0.0255, 0.0255, 20, [0.28,0.68,0.95], 0.6, 0.35); // Recessed front lens
-      // Center saddle cube + 3 precision knurled brass turrets (elevation, windage, parallax)!
-      cb.bevelBox('gunmetal', 0.000, 0.092, -0.312, 0.038, 0.038, 0.044, 0.004, GMD, 2.2);
-      cb.cyl('bronze',        0.000, 0.110, 0.128, -0.312, 0.0105, 0.0105, 16, BRS); // Top elevation turret
-      cb.cyl('gunmetal',      0.000, 0.126, 0.130, -0.312, 0.0112, 0.0108, 16, GM);
-      cb.limb('bronze',       0.018, 0.092, -0.312, 0.036, 0.092, -0.312, 0.0095, 0.0095, 14, BRS, 2.2); // Right windage turret
-      cb.limb('bronze',      -0.018, 0.092, -0.312,-0.035, 0.092, -0.312, 0.0095, 0.0095, 14, BRS, 2.2); // Left parallax knob
-
-      // 5. Folded Twin Steel Bipod Legs + Sculpted Gloved Hands
-      cb.bevelBox('gunmetal', 0.000, -0.028, -0.618, 0.034, 0.018, 0.032, 0.003, GMD, 2.2);
+      // 2. Gracefully Curved Symmetrical Wooden Y-Fork Arms (framing the snowball cleanly at Y = 0.092!)
       for(const sgn of [-1, 1]){
-        cb.cylZ('gunmetal', sgn*0.030, -0.024, -0.835, -0.615, 0.0065, 0.0078, 12, GMD, 2.2);
-        cb.cylZ('polymer',  sgn*0.030, -0.024, -0.858, -0.832, 0.010,  0.009,  12, PLY, 2.2); // Rubber bipod foot
+        cb.limb('wood', sgn*0.012, -0.010, -0.374,  sgn*0.068,  0.032, -0.384, 0.021, 0.017, 14, WD, 1.8);
+        cb.ellipsoid('wood', sgn*0.068, 0.032, -0.384, 0.0175, 0.0175, 0.0175, 7, 12, WD);
+        cb.limb('wood', sgn*0.068,  0.032, -0.384,  sgn*0.094,  0.106, -0.390, 0.0165, 0.0145, 14, WD, 1.8);
+        cb.ellipsoid('wood', sgn*0.094, 0.110, -0.390, 0.015, 0.012, 0.015, 7, 12, WD2); // Rounded fork tip
+        // Brass collar + purple tie wrap anchoring the rubber band to each fork tip
+        cb.limb('bronze',     sgn*0.088, 0.088, -0.389, sgn*0.092, 0.099, -0.390, 0.017, 0.0165, 14, GLD, 2.2);
+        cb.limb('terracotta', sgn*0.091, 0.099, -0.390, sgn*0.094, 0.107, -0.390, 0.0165, 0.016, 14, WRAP, 2.2);
+        // Stretched twin elastic purple rubber bands pulling smoothly back to the leather pouch!
+        cb.limb('toy', sgn*0.093, 0.103, -0.388,  sgn*0.036, 0.096, -0.262, 0.0055, 0.0048, 10, BAND, 2.0);
+        cb.limb('toy', sgn*0.091, 0.093, -0.388,  sgn*0.036, 0.086, -0.262, 0.0055, 0.0048, 10, BAND, 2.0);
       }
-      addTacticalHands(cb, { fore:[0.0, -0.036, -0.495], foreW:0.026, thumbY:0.012, grip:[0.0, -0.086, -0.142] });
+
+      // 3. Stitched Saddle-Tan Leather Pouch Cradling a Giant Gleaming Snowball Dead-Center (Y = 0.092)!
+      cb.ellipsoid('terracotta', 0.000, 0.092, -0.252, 0.040, 0.032, 0.018, 8, 14, WD2);
+      cb.ellipsoid('snow',       0.000, 0.092, -0.285, 0.035, 0.035, 0.035, 10, 16, [1.0,1.0,1.0], 0.18);
+      // Tiny glowing ice-crystal aiming bead perched softly on the Y-fork center bridge (subtle guide!)
+      cb.box('snow', 0.000, 0.092, -0.388, 0.0032, 0.0032, 0.0032, [0.42, 0.92, 1.0], 0.5, 2.8);
+
+      // 4. Left Cozy Winter Glove Holding Wooden Handle + Right Winter Glove Pulling Back the Leather Pouch!
+      // Left hand on wooden slingshot grip
+      cb.limb('parka',       -0.026, -0.108, -0.310, -0.165, -0.250, -0.050, 0.035, 0.052, 12, SLV, 1.4);
+      cb.limb('terracotta',  -0.018, -0.098, -0.322, -0.034, -0.118, -0.292, 0.036, 0.038, 12, CUF, 2.0);
+      cb.ellipsoid('gloveFabric', -0.014, -0.080, -0.348, 0.028, 0.034, 0.034, 8, 12, GLV);
+      cb.limb('gloveFabric', -0.022, -0.054, -0.342, -0.006, -0.034, -0.366, 0.012, 0.010, 8, GLV, 2.2);
+      for(let i=0;i<3;i++){
+        const yy = -0.068 - i * 0.019;
+        cb.limb('gloveFabric', -0.018, yy, -0.346, 0.024, yy, -0.360, 0.0095, 0.0085, 7, GLV, 2.2);
+        cb.limb('gloveFabric',  0.024, yy, -0.360, 0.014, yy, -0.380, 0.0085, 0.0075, 7, GLV, 2.2);
+      }
+      // Right hand pinching the leather pouch back toward player!
+      cb.limb('parka',        0.045,  0.044, -0.190,  0.195, -0.125,  0.080, 0.034, 0.052, 12, SLV, 1.4);
+      cb.limb('terracotta',   0.034,  0.058, -0.208,  0.052,  0.034, -0.178, 0.035, 0.037, 12, CUF, 2.0);
+      cb.ellipsoid('gloveFabric', 0.026, 0.078, -0.232, 0.026, 0.028, 0.032, 8, 12, GLV);
+      cb.limb('gloveFabric',  0.018,  0.096, -0.238,  0.002,  0.104, -0.256, 0.010, 0.009, 8, GLV, 2.2); // Pinching thumb
+      cb.limb('gloveFabric',  0.020,  0.082, -0.238,  0.002,  0.082, -0.258, 0.010, 0.009, 8, GLV, 2.2); // Pinching index
     }),
 
-    // [3] 手搓连抛雪球 — Articulated 5-Finger Tactical Winter Glove + Quilted Parka Cuff + Freshly Packed Snowball
+    // [3] 手搓连抛雪球 — Cozy 5-Finger Winter Ski Glove + Quilted Parka Cuff + Freshly Packed Snowball
     make(cb=>{
-      const GLV = [0.96, 0.98, 1.00];
-      const KNU = [0.85, 0.88, 0.92];
-      const LTH = [0.38, 0.30, 0.22];
-      const SLV = [0.22, 0.27, 0.36];
-      const PLU = [0.42, 0.14, 0.54];
+      const GLV = [0.94, 0.96, 1.00];
+      const KNU = [0.54, 0.24, 0.78];  // Cozy Tsinghua-purple knitted glove trim!
+      const LTH = [0.46, 0.36, 0.28];
+      const SLV = [0.24, 0.30, 0.44];
+      const PLU = [0.50, 0.22, 0.68];
 
-      // 1. Angled quilted winter parka forearm + stitched Tsinghua-plum cuff + velcro wrist strap
-      cb.limb('parka',    0.048, -0.070, -0.240,  0.145, -0.180,  0.040, 0.046, 0.064, 16, SLV, 1.5);
-      cb.limb('cerakote', 0.042, -0.062, -0.258,  0.056, -0.078, -0.226, 0.047, 0.049, 16, PLU, 2.0);
-      cb.limb('polymer',  0.036, -0.054, -0.276,  0.046, -0.066, -0.252, 0.044, 0.046, 14, KNU, 2.2);
+      // 1. Angled quilted winter parka forearm + knitted Tsinghua-purple sweater cuff
+      cb.limb('parka',      0.048, -0.070, -0.240,  0.145, -0.180,  0.040, 0.046, 0.064, 16, SLV, 1.5);
+      cb.limb('terracotta', 0.042, -0.062, -0.258,  0.056, -0.078, -0.226, 0.047, 0.049, 16, PLU, 2.0);
+      cb.limb('terracotta', 0.036, -0.054, -0.276,  0.046, -0.066, -0.252, 0.044, 0.046, 14, KNU, 2.2);
 
-      // 2. Anatomically Contoured Glove Palm, Leather Palm Pad & Carbon Knuckle Shell
+      // 2. Soft Fleece Glove Palm & Suede Palm Pad
       cb.ellipsoid('gloveFabric', 0.022, -0.038, -0.338, 0.054, 0.026, 0.056, 10, 14, GLV);
       cb.ellipsoid('cerakote',    0.018, -0.020, -0.342, 0.044, 0.015, 0.046, 8, 12, LTH);
-      cb.rotBox('polymer',        0.046, -0.044, -0.346, 0.054, 0.016, 0.028, 0.20, 0.08, -0.35, KNU, 2.2);
+      cb.rotBox('terracotta',     0.046, -0.044, -0.346, 0.052, 0.014, 0.026, 0.20, 0.08, -0.35, KNU, 2.2);
 
       // 3. Opposable Articulated Thumb (2 phalanges cradling left side of snowball)
       cb.limb('gloveFabric', -0.016, -0.030, -0.312, -0.050, -0.008, -0.348, 0.0145, 0.0125, 10, GLV, 2.2);
@@ -6429,7 +6295,7 @@ function buildDynamicMeshes(gl){
       }
 
       // 5. Freshly Hand-Packed Organic Crystalline Snowball nestled snugly in the gloved fingers!
-      const b = cb.batch('snow'), st = 14, sl = 22, g = [], R = 0.084;
+      const b = cb.batch('snow'), st = 14, sl = 22, g = [], R = 0.068;
       for(let j=0;j<=st;j++){
         const phi = j/st*Math.PI, row = [];
         for(let i=0;i<=sl;i++){
@@ -7066,10 +6932,10 @@ const SFX = (()=>{
 // WEAPON SPECS (4 Positive-Energy Snowball Launchers + Mega-Snowball)
 // ============================================================================
 const WEAPONS = [
-  { name:'紫荆脉冲雪球枪', mag:24, fireCd:0.17, dmg:28, speed:68, spread:0.008, pellets:1, radius:0.13, grav:5.5,  auto:true,  zoom:1.35 },
-  { name:'荷塘冰霜连发器', mag:36, fireCd:0.095,dmg:17, speed:60, spread:0.022, pellets:1, radius:0.11, grav:6.5,  auto:true,  zoom:1.25 },
-  { name:'极寒聚能狙雪仪', mag:8,  fireCd:0.62, dmg:78, speed:118,spread:0.0015,pellets:1, radius:0.16, grav:2.2,  auto:false, zoom:2.65 },
-  { name:'手搓连抛雪球',   mag:16, fireCd:0.26, dmg:24, speed:42, spread:0.028, pellets:3, radius:0.12, grav:10.5, auto:false, zoom:1.15 }
+  { name:'紫荆雪球发射筒',   mag:24, fireCd:0.17, dmg:28, speed:68, spread:0.008, pellets:1, radius:0.13, grav:5.5,  auto:true,  zoom:1.35 },
+  { name:'冰霜小风车吹雪机', mag:36, fireCd:0.095,dmg:17, speed:60, spread:0.022, pellets:1, radius:0.11, grav:6.5,  auto:true,  zoom:1.25 },
+  { name:'童年松木大弹弓',   mag:8,  fireCd:0.62, dmg:78, speed:118,spread:0.0015,pellets:1, radius:0.16, grav:2.2,  auto:false, zoom:2.65 },
+  { name:'手搓连抛雪球',     mag:16, fireCd:0.26, dmg:24, speed:42, spread:0.028, pellets:3, radius:0.12, grav:10.5, auto:false, zoom:1.15 }
 ];
 
 const NAIWA_LAUGH_T = 3.4;
@@ -7664,7 +7530,7 @@ async function bootApp(){
     const lm = LANDMARKS.find(l => l.id === spawnKey) || LANDMARKS[0];
     showToast(isTouch
       ? `欢迎来到清华园 · ${lm.name}！左摇杆移动 · 右屏瞄准（电脑浏览器打开更流畅哦）`
-      : `欢迎来到清华园 · ${lm.name}！右键切换开镜 · 按 P/O 随时截图录屏保存 · 按 J 看相册`, 3.8);
+      : `欢迎来到清华园 · ${lm.name}！右键精准瞄准 · 按 P/O 随时截图录屏保存 · 按 J 看相册`, 3.8);
   }
   function resumePlaying(){
     state = 'playing';
@@ -8242,36 +8108,32 @@ async function bootApp(){
         c.restore();
       }
 
-      // 4. Sniper scope overlay (#scopeOverlay — smooth open/close transition!)
+      // 4. Frosty winter crystal far-view ring (#scopeOverlay — playful non-military zoom!)
       if(scopeAlpha > 0.01){
         c.save();
         c.globalAlpha = clamp(scopeAlpha, 0, 1);
-        const cx = vw * 0.5, cy = vh * 0.5, rIn = vh * 0.31, rOut = Math.max(vw, vh) * 0.52;
+        const cx = vw * 0.5, cy = vh * 0.5, rIn = vh * 0.34, rOut = Math.max(vw, vh) * 0.54;
         const sg = c.createRadialGradient(cx, cy, rIn, cx, cy, rOut);
-        sg.addColorStop(0, 'rgba(4,8,16,0)');
-        sg.addColorStop(0.28, 'rgba(4,8,16,0.92)');
-        sg.addColorStop(1, 'rgba(4,8,16,0.98)');
+        sg.addColorStop(0, 'rgba(16,32,56,0)');
+        sg.addColorStop(0.45, 'rgba(16,32,56,0.46)');
+        sg.addColorStop(1, 'rgba(8,16,32,0.84)');
         c.fillStyle = sg; c.fillRect(0, 0, vw, vh);
-        // Scope ring bezel
+        // Frosty crystal ring bezel
         c.beginPath(); c.arc(cx, cy, vh * 0.32, 0, Math.PI * 2);
-        c.strokeStyle = 'rgba(10,16,28,0.96)'; c.lineWidth = 3; c.stroke();
-        // Crisp crosshairs + subtle mil-dot range ticks
-        c.strokeStyle = 'rgba(220,238,255,0.58)'; c.lineWidth = 1;
+        c.strokeStyle = 'rgba(186,230,253,0.58)'; c.lineWidth = 2.5; c.stroke();
+        // Delicate frosty guide lines
+        c.strokeStyle = 'rgba(186,230,253,0.34)'; c.lineWidth = 1;
         c.beginPath();
-        c.moveTo(cx, vh * 0.14); c.lineTo(cx, vh * 0.86);
-        c.moveTo(vw * 0.18, cy); c.lineTo(vw * 0.82, cy);
-        for(const d of [-110, -74, -38, 38, 74, 110]){
-          c.moveTo(cx + d, cy - 4); c.lineTo(cx + d, cy + 4);
-          c.moveTo(cx - 4, cy + d); c.lineTo(cx + 4, cy + d);
-        }
+        c.moveTo(cx, vh * 0.28); c.lineTo(cx, vh * 0.72);
+        c.moveTo(vw * 0.32, cy); c.lineTo(vw * 0.68, cy);
         c.stroke();
-        // Glowing red center dot
-        c.shadowColor = 'rgba(239,68,68,0.95)'; c.shadowBlur = 8;
-        c.fillStyle = '#ef4444';
-        c.beginPath(); c.arc(cx, cy, 2.7, 0, Math.PI * 2); c.fill();
+        // Sparkling ice-cyan center snowflake dot
+        c.shadowColor = 'rgba(125,211,252,0.95)'; c.shadowBlur = 10;
+        c.fillStyle = '#7dd3fc';
+        c.beginPath(); c.arc(cx, cy, 3.4, 0, Math.PI * 2); c.fill();
         c.shadowBlur = 0;
-        // Scope bottom prompt pill
-        const stxt = '右键 退出开镜 · 左键 发射 · Shift 疾跑退镜';
+        // Bottom prompt pill
+        const stxt = '右键 退出远眺 · 左键 弹出雪球 · Shift 疾跑退出';
         c.font = `500 11px ${SANS}`;
         const sw = c.measureText(stxt).width + 24;
         rrect(c, cx - sw * 0.5, vh - 76, sw, 24, 3);
@@ -8432,7 +8294,7 @@ async function bootApp(){
       c.font = `700 22px ${MONO}`; c.fillStyle = isLow ? '#fca5a5' : '#ffffff';
       c.fillText(curAmmo, wxBox + wwBox - 14 - rW, wyBox + 31);
       // Weapon slot chips
-      const slots = ['1 脉冲', '2 冰霜', '3 狙雪', '4 手抛', player.megaCd <= 0 ? 'G 大雪球' : `G ${Math.ceil(player.megaCd)}s`];
+      const slots = ['1 雪球筒', '2 吹雪机', '3 木弹弓', '4 手抛', player.megaCd <= 0 ? 'G 大雪球' : `G ${Math.ceil(player.megaCd)}s`];
       let sxCur = wxBox + wwBox - 14;
       c.font = `500 9.5px ${MONO}`;
       for(let i=slots.length-1; i>=0; i--){
@@ -9267,8 +9129,8 @@ async function bootApp(){
       Stats.recordSnowman();
       SFX.snowman();
       const cheer = NPC_CHEERS[Math.floor(Math.random()*NPC_CHEERS.length)];
-      pushFeed(headshot ? `❄️ 爆头！「${n.course}」被堆成大雪人 (+150)` : `☃️ 「${n.course}」被堆成雪人 (+100) · “${cheer}”`);
-      if(headshot) Capture.autoShot(`爆头！「${n.course}」变雪人`, 25);
+      pushFeed(headshot ? `❄️ 正中雪帽！「${n.course}」被堆成大雪人 (+150)` : `☃️ 「${n.course}」被堆成雪人 (+100) · “${cheer}”`);
+      if(headshot) Capture.autoShot(`神准命中！「${n.course}」变雪人`, 25);
       if(gameMode === 'tour' && waveKills >= targetCount){
         Capture.autoShot(`第 ${wave} 轮雪仗大捷`);
         state = 'clear'; clearHeldInputs(); safeUnlock();
@@ -9682,10 +9544,10 @@ async function bootApp(){
       const recPitch = player.recoil * (player.wIdx === 3 ? 0.34 : 0.11);
       const relDrop = player.reloadT > 0 ? Math.sin((1 - player.reloadT / 1.05) * Math.PI) * 0.18 : 0;
       const vmCfg = [
-        { hip:[0.168, -0.148, 0.032], ads:[0.000, -0.094, 0.066], yaw:0.052, roll:-0.022 }, // [0] M4A1-S EOTech @ y=0.094
-        { hip:[0.162, -0.142, 0.042], ads:[0.000, -0.090, 0.072], yaw:0.056, roll:-0.024 }, // [1] Vector Aimpoint @ y=0.090
-        { hip:[0.174, -0.152, 0.042], ads:[0.000, -0.092, 0.080], yaw:0.048, roll:-0.020 }, // [2] AWP Scope @ y=0.092
-        { hip:[0.178, -0.132, 0.045], ads:[0.115, -0.108, 0.065], yaw:0.010, roll:-0.040 }  // [3] Snowball Hand
+        { hip:[0.195, -0.168, -0.068], ads:[0.000, -0.098,  0.030], yaw:0.068, roll:-0.018 }, // [0] 紫荆雪球发射筒 ring @ y=0.098
+        { hip:[0.188, -0.166, -0.072], ads:[0.000, -0.104,  0.036], yaw:0.062, roll:-0.018 }, // [1] 冰霜小风车吹雪机 ring @ y=0.104
+        { hip:[0.145, -0.155, -0.115], ads:[0.000, -0.092,  0.045], yaw:0.045, roll:-0.012 }, // [2] 童年松木大弹弓 center @ y=0.092
+        { hip:[0.180, -0.146, -0.055], ads:[0.115, -0.108,  0.025], yaw:0.010, roll:-0.035 }  // [3] 手搓雪球
       ][player.wIdx];
       const swK = 1 - player.ads * 0.78;
       const wx = lerp(vmCfg.hip[0], vmCfg.ads[0], player.ads) + bobX + vmSwayX * swK;
