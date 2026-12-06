@@ -9,9 +9,9 @@
 <meta property="og:title" content="清华园 · 雪仗大作战 — 3D 实景校园雪仗 by bebr2">
 <meta property="og:description" content="纯浏览器 3D 清华园冬日雪仗：29 处清华实景地标 + 魔性奶蛙原声彩蛋 + 一键截图录屏分享，点开即玩！">
 <meta property="og:url" content="https://bebr2.com/tsinghua-snowball/">
-<meta property="og:image" content="https://bebr2.com/tsinghua-snowball/og-cover.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://bebr2.com/tsinghua-snowball/cover.jpg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="清华园 · 雪仗大作战 — 3D 实景校园雪仗 by bebr2">
 <meta name="twitter:description" content="纯浏览器 3D 清华园冬日雪仗：29 处实景地标 + 魔性奶蛙原声彩蛋，电脑更流畅，点开即玩！">
@@ -19,8 +19,9 @@
 <meta itemprop="name" content="清华园 · 雪仗大作战 — 3D 实景校园雪仗">
 <meta itemprop="description" content="纯浏览器 3D 清华园冬日雪仗：29 处实景地标 + 暴打微积分 + 魔性奶蛙原声，点开即玩！">
 <meta itemprop="image" content="https://bebr2.com/tsinghua-snowball/cover.jpg">
+<link rel="shortcut icon" type="image/jpeg" href="https://bebr2.com/tsinghua-snowball/cover.jpg">
 <link rel="apple-touch-icon" href="https://bebr2.com/tsinghua-snowball/cover.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234c1d95'/%3E%3Cpath d='M32 10v44M13 21l38 22M51 21L13 43' stroke='%23f5c86b' stroke-width='4.2' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23e0f2fe'/%3E%3C/svg%3E">
+<link rel="icon" type="image/jpeg" href="https://bebr2.com/tsinghua-snowball/cover.jpg">
 <title>清华园 · 雪仗大作战 | Tsinghua Winter AAA 3D by bebr2</title>
 <style>
 :root{
@@ -33,7 +34,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none}
 html,body{width:100%;height:100%;overflow:hidden;background:#080c14;color:var(--ink);font-family:var(--font);overscroll-behavior:none}
-#glCanvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
+#glCanvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none;z-index:1}
 
 /* Subtle cinematic letterbox bars during title camera glide */
 .letterbox{position:fixed;left:0;right:0;height:0;background:#05080f;z-index:18;pointer-events:none;transition:height .65s cubic-bezier(.22,1,.36,1)}
@@ -501,7 +502,7 @@ body.is-touch #toast{bottom:170px}
 </style>
 </head>
 <body class="in-title">
-<img src="./cover.jpg" width="600" height="600" alt="清华园 · 雪仗大作战" style="position:fixed;left:-9999px;top:-9999px;width:400px;height:400px;opacity:0;pointer-events:none">
+<img id="wxShareThumb" src="https://bebr2.com/tsinghua-snowball/cover.jpg" width="360" height="360" alt="清华园 · 雪仗大作战" style="position:fixed;left:0;top:0;width:360px;height:360px;z-index:0;opacity:1;pointer-events:none;display:block">
 <canvas id="glCanvas"></canvas>
 <div class="letterbox top"></div>
 <div class="letterbox bot"></div>
