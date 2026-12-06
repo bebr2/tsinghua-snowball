@@ -8,6 +8,18 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="清华园 · 雪仗大作战 — 3D 实景校园雪仗 by bebr2">
 <meta property="og:description" content="纯浏览器 3D 清华园冬日雪仗：29 处清华实景地标 + 魔性奶蛙原声彩蛋 + 一键截图录屏分享，点开即玩！">
+<meta property="og:url" content="https://bebr2.com/tsinghua-snowball/">
+<meta property="og:image" content="https://bebr2.com/tsinghua-snowball/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="清华园 · 雪仗大作战 — 3D 实景校园雪仗 by bebr2">
+<meta name="twitter:description" content="纯浏览器 3D 清华园冬日雪仗：29 处实景地标 + 魔性奶蛙原声彩蛋，电脑更流畅，点开即玩！">
+<meta name="twitter:image" content="https://bebr2.com/tsinghua-snowball/og-cover.jpg">
+<meta itemprop="name" content="清华园 · 雪仗大作战 — 3D 实景校园雪仗">
+<meta itemprop="description" content="纯浏览器 3D 清华园冬日雪仗：29 处实景地标 + 暴打微积分 + 魔性奶蛙原声，点开即玩！">
+<meta itemprop="image" content="https://bebr2.com/tsinghua-snowball/cover.jpg">
+<link rel="apple-touch-icon" href="https://bebr2.com/tsinghua-snowball/cover.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234c1d95'/%3E%3Cpath d='M32 10v44M13 21l38 22M51 21L13 43' stroke='%23f5c86b' stroke-width='4.2' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23e0f2fe'/%3E%3C/svg%3E">
 <title>清华园 · 雪仗大作战 | Tsinghua Winter AAA 3D by bebr2</title>
 <style>
@@ -418,14 +430,17 @@ label.pill{cursor:pointer}
 }
 body.is-touch #mobileBanner{display:flex}
 #mobileBanner button{flex:none;padding:5px 10px;font-size:11px}
+.repo-tag{font-family:var(--mono);font-size:11.5px;color:rgba(210,228,248,.82);font-weight:500}
 .title-fan-note{font-size:10.5px;color:rgba(220,232,248,.46);letter-spacing:.05em}
 .share-tip{font-size:11px;color:var(--muted);line-height:1.5}
 .share-tip b{color:var(--gold);font-weight:600}
 
 #touchControls{display:none;position:fixed;inset:0;z-index:20;pointer-events:none}
 body.is-touch #touchControls{display:block}
-#touchMenuBtn{display:none}
-body.is-touch #touchMenuBtn{display:inline-flex}
+#touchMenuBtn,#hudShareBtn{display:none}
+body.is-touch #touchMenuBtn,body.is-touch #hudShareBtn{display:inline-flex}
+body.is-touch #hudShotBtn,body.is-touch #hudRecBtn,body.is-touch #hudGalBtn,body.is-touch .desk-cap-btn,body.is-touch #autoCapSection{display:none}
+#hudShareBtn{border-color:rgba(245,200,107,.45);color:var(--gold)}
 #joyZone{
   position:fixed;left:max(18px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));
   width:128px;height:128px;border-radius:50%;pointer-events:auto;touch-action:none;
@@ -486,6 +501,7 @@ body.is-touch #toast{bottom:170px}
 </style>
 </head>
 <body class="in-title">
+<img src="./cover.jpg" width="600" height="600" alt="清华园 · 雪仗大作战" style="position:fixed;left:-9999px;top:-9999px;width:400px;height:400px;opacity:0;pointer-events:none">
 <canvas id="glCanvas"></canvas>
 <div class="letterbox top"></div>
 <div class="letterbox bot"></div>
@@ -501,9 +517,9 @@ body.is-touch #toast{bottom:170px}
   <div class="title-col">
     <div class="eyebrow">TSINGHUA UNIVERSITY · WINTER EDITION</div>
     <h1 class="hero-title">清华园·雪仗大作战<span>WebGL2 PBR · 体积丁达尔光 · 实景校园拓扑</span></h1>
-    <div class="author-tag">by <b>bebr2</b></div>
+    <div class="author-tag">by <b>bebr2</b> · <span class="repo-tag">源文件：github：bebr2/tsinghua-snowball</span></div>
     <div id="mobileBanner">
-      <span>📱 已自动适配触屏摇杆与流畅画质（电脑键鼠体验更佳）</span>
+      <span>💻 推荐电脑浏览器打开更流畅 · 手机端已默认关闭自动录屏截图</span>
       <button class="pill" id="copyLinkTitleBtn" style="display:none">复制链接</button>
     </div>
     <p class="hero-desc">按清华园真实地形与建筑格局重塑：二校门汉白玉三券拱与那桐“清華園”刻额、大礼堂铜绿穹顶、日晷、清华学堂、科学馆、水木清华、近春园荷塘荒岛、学堂路银杏大道与中央主楼群，一场满载正能量的冬日校园雪仗。</p>
@@ -563,7 +579,7 @@ body.is-touch #toast{bottom:170px}
           <label class="pill" title="已内置奶蛙大笑原声；也可以导入其它笑声音频替换">换笑声<input type="file" class="laugh-file" accept="audio/*" hidden></label>
         </div>
       </div>
-      <div>
+      <div id="autoCapSection">
         <div class="section-lbl">自动截图 / 录屏</div>
         <div class="pill-row" id="autoCapPills">
           <button class="pill active" data-cap="on">开启</button>
@@ -575,8 +591,9 @@ body.is-touch #toast{bottom:170px}
     <div class="title-actions">
       <button class="btn-primary" id="startBtn">进入清华园</button>
       <button class="btn-ghost" id="openMapFromTitle">校园全景图</button>
-      <button class="btn-ghost" data-capaction="shot">截图 (P)</button>
-      <button class="btn-ghost" data-capaction="gallery">相册 (J) · <span id="galleryCount" class="gal-cnt-text">0</span></button>
+      <button class="btn-ghost" id="shareGameTitleBtn">分享给好友</button>
+      <button class="btn-ghost desk-cap-btn" data-capaction="shot">截图 (P)</button>
+      <button class="btn-ghost desk-cap-btn" data-capaction="gallery">相册 (J) · <span id="galleryCount" class="gal-cnt-text">0</span></button>
     </div>
 
     <div class="title-meta">
@@ -634,6 +651,7 @@ body.is-touch #toast{bottom:170px}
 
   <div id="capHud">
     <button class="cap-chip" id="touchMenuBtn" title="暂停与设置">菜单</button>
+    <button class="cap-chip" id="hudShareBtn" title="分享游戏给好友">分享</button>
     <button class="cap-chip" id="hudShotBtn" data-capaction="shot" title="随时截图并弹出保存/分享 (P)"><b>P</b> 截图</button>
     <button class="cap-chip" id="hudRecBtn" data-capaction="rec" title="随时开始/停止录屏并立即保存 (O)"><span class="cap-dot"></span><b>O</b> <span id="hudRecTxt">录屏</span></button>
     <button class="cap-chip" id="hudGalBtn" data-capaction="gallery" title="随时查看、保存与分享全部截图和录屏 (J)"><b>J</b> 相册 <span class="gal-cnt gal-cnt-text">0</span></button>
@@ -798,7 +816,7 @@ body.is-touch #toast{bottom:170px}
       <button class="btn-ghost" id="shareCopyUrl" style="display:none">复制游玩链接</button>
       <button class="btn-ghost" id="shareGallery">打开相册</button>
     </div>
-    <div class="share-tip">提示：手机 / 微信内置浏览器若无法直接下载，可<b>长按上方图片保存</b>，或点「复制分享文案」发朋友圈 / 小红书。</div>
+    <div class="share-tip">提示：微信内可<b>长按上方图片保存/直接转发给好友或朋友圈</b>，也可点右上角「···」转发，或复制链接发到电脑浏览器玩更流畅。</div>
   </div>
 </div>
 
@@ -7415,7 +7433,7 @@ async function bootApp(){
     if(!isTouch) safePointerLock();
     const lm = LANDMARKS.find(l => l.id === spawnKey) || LANDMARKS[0];
     showToast(isTouch
-      ? `欢迎来到清华园 · ${lm.name}！左摇杆移动 · 右屏滑屏瞄准 · 点雷达打开全图传送`
+      ? `欢迎来到清华园 · ${lm.name}！左摇杆移动 · 右屏瞄准（电脑浏览器打开更流畅哦）`
       : `欢迎来到清华园 · ${lm.name}！右键切换开镜 · 按 P/O 随时截图录屏保存 · 按 J 看相册`, 3.8);
   }
   function resumePlaying(){
@@ -7856,8 +7874,12 @@ async function bootApp(){
   const Capture = (()=>{
     const gallery = [];
     let pendingShot = null, rec = null, galleryIsOpen = false, shareItem = null, shareRet = null, galleryRet = null;
-    let autoOn = true, lastAutoShot = -99, capToastT = 0;
-    try{ autoOn = localStorage.getItem('tsnow_autocap') !== 'off'; }catch{}
+    // Mobile defaults to auto-capture OFF to keep performance & battery smooth; desktop defaults ON.
+    let autoOn = !isTouch, lastAutoShot = -99, capToastT = 0;
+    try{
+      const savedCap = localStorage.getItem('tsnow_autocap');
+      if(savedCap === 'on' || savedCap === 'off') autoOn = (savedCap === 'on');
+    }catch{}
     const $ = id => document.getElementById(id);
     const flashEl = $('shotFlash'), recBadge = $('recBadge'), recKindEl = $('recKind'), recTimeEl = $('recTime'), recTipEl = $('recTip'), capToast = $('capToast');
     const hudRecBtn = $('hudRecBtn'), hudRecTxt = $('hudRecTxt'), pauseRecBtn = $('pauseRecBtn');
@@ -8490,6 +8512,22 @@ async function bootApp(){
       if(shareCopyUrlBtn){ shareCopyUrlBtn.style.display = ''; shareCopyUrlBtn.onclick = copyUrlAction; }
       if(copyLinkTitleBtn){ copyLinkTitleBtn.style.display = ''; copyLinkTitleBtn.onclick = copyUrlAction; }
     }
+    const shareGameAction = async e=>{
+      if(e){ e.stopPropagation(); if(e.currentTarget && e.currentTarget.blur) e.currentTarget.blur(); }
+      const text = `来「清华园 · 雪仗大作战」打雪仗！29处实景清华地标 + 暴打微积分 + 魔性奶蛙原声🐸 电脑打开更流畅，点开即玩！by bebr2` + (shareUrl ? `\n${shareUrl}` : '');
+      const isWeChat = /MicroMessenger/i.test(navigator.userAgent || '');
+      if(!isWeChat && navigator.share){
+        try{
+          await navigator.share({ title: '清华园 · 雪仗大作战 — 3D 实景校园雪仗', text, url: shareUrl || undefined });
+          return;
+        }catch(err){ if(err && err.name === 'AbortError') return; }
+      }
+      // In WeChat built-in browser or desktop: generate an instant live poster card to long-press/forward or copy link!
+      api.shot(curPlace());
+    };
+    const shareTitleBtn = $('shareGameTitleBtn'), hudShareBtn = $('hudShareBtn');
+    if(shareTitleBtn) shareTitleBtn.addEventListener('click', shareGameAction);
+    if(hudShareBtn) hudShareBtn.addEventListener('click', shareGameAction);
     $('shareGallery').onclick = ()=>{ closeShare(); openGallery(); };
     $('galleryClose').onclick = closeGallery;
     capToast.onclick = ()=>{ capToast.classList.remove('show'); openGallery(); };
